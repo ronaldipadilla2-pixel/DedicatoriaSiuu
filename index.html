@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mi Pequeña Luz ✨</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffcfe0 0%, #ffffff 100%);
+            min-height: 100vh;
+            color: #5a2d2d;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Fondo animado */
+        #background-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Pétalos de rosas */
+        .petal {
+            position: absolute;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            border-radius: 0 70% 70% 70%;
+            transform: rotate(45deg);
+            animation: petalFall linear infinite;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        @keyframes petalFall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        /* Estrellas pequeñas */
+        .star-small {
+            position: absolute;
+            background: #fff;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            animation: starShoot 4s linear infinite;
+        }
+
+        @keyframes starShoot {
+            0% {
+                transform: translateY(100vh) translateX(-100px) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) translateX(100px) scale(1);
+                opacity: 0;
+            }
+        }
+
+        /* Fuegos artificiales */
+        .firework {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            animation: fireworkExplode 1.5s ease-out infinite;
+            opacity: 0;
+        }
+
+        @keyframes fireworkExplode {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(0);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            max-width: 800px;
+            width: 90%;
+            margin: 20px auto;
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Carta principal */
+        .love-letter {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 40px;
+            margin: 20px auto;
+            box-shadow: 
+                0 20px 50px rgba(255, 107, 107, 0.15),
+                0 0 80px rgba(255, 182, 193, 0.1);
+            border: 3px solid rgba(255, 182, 193, 0.3);
+            max-width: 600px;
+            position: relative;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease;
+        }
+
+        .love-letter:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Línea decorativa superior */
+        .love-letter::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                #ff6b6b, 
+                #ff8e8e, 
+                #ff6b6b, 
+                transparent);
+            border-radius: 0 0 10px 10px;
+        }
+
+        /* Título */
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            text-align: center;
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            padding: 10px 0;
+        }
+
+        /* Frase inicial */
+        .initial-phrase {
+            font-size: 1.4rem;
+            text-align: center;
+            color: #ff6b6b;
+            margin: 30px 0;
+            padding: 25px;
+            background: rgba(255, 182, 193, 0.1);
+            border-radius: 20px;
+            border-left: 4px solid #ff6b6b;
+            border-right: 4px solid #ff6b6b;
+            font-style: italic;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        .initial-phrase::before {
+            content: '"';
+            position: absolute;
+            font-size: 5rem;
+            left: 15px;
+            top: 10px;
+            color: rgba(255, 107, 107, 0.2);
+        }
+
+        .initial-phrase::after {
+            content: '"';
+            position: absolute;
+            font-size: 5rem;
+            right: 15px;
+            bottom: -20px;
+            color: rgba(255, 107, 107, 0.2);
+        }
+
+        /* Destinataria */
+        .recipient {
+            font-size: 1.9rem;
+            margin: 30px 0;
+            text-align: center;
+            color: #ff6b6b;
+            padding: 20px;
+            background: linear-gradient(90deg, 
+                rgba(255, 182, 193, 0.1), 
+                rgba(255, 255, 255, 0.1), 
+                rgba(255, 182, 193, 0.1));
+            border-radius: 15px;
+            border: 2px solid rgba(255, 182, 193, 0.5);
+            position: relative;
+        }
+
+        .recipient .sparkle {
+            font-size: 2.2rem;
+            display: inline-block;
+            animation: sparkleSpin 3s infinite linear;
+            margin: 0 10px;
+        }
+
+        @keyframes sparkleSpin {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.2); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        .from {
+            display: block;
+            font-size: 1.3rem;
+            color: #ff8e8e;
+            margin-top: 15px;
+            font-weight: 500;
+        }
+
+        /* Botón */
+        .reveal-btn {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            color: white;
+            cursor: pointer;
+            margin: 35px auto;
+            display: block;
+            transition: all 0.4s;
+            box-shadow: 
+                0 8px 25px rgba(255, 107, 107, 0.4),
+                inset 0 2px 5px rgba(255, 255, 255, 0.3);
+            font-weight: 600;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reveal-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 
+                0 15px 35px rgba(255, 107, 107, 0.6),
+                inset 0 3px 10px rgba(255, 255, 255, 0.4);
+            background: linear-gradient(45deg, #ff8e8e, #ff6b6b);
+        }
+
+        .reveal-btn::after {
+            content: '✨';
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            animation: btnSparkle 2s infinite;
+        }
+
+        @keyframes btnSparkle {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        /* Mensaje oculto */
+        .hidden-message {
+            display: none;
+            margin-top: 40px;
+            padding: 40px;
+            background: linear-gradient(135deg, 
+                rgba(255, 182, 193, 0.15), 
+                rgba(255, 255, 255, 0.95));
+            border-radius: 20px;
+            animation: messageReveal 0.8s ease-out;
+            position: relative;
+            border: 2px solid rgba(255, 182, 193, 0.3);
+            box-shadow: inset 0 0 30px rgba(255, 182, 193, 0.1);
+        }
+
+        @keyframes messageReveal {
+            from { 
+                opacity: 0; 
+                transform: translateY(30px) scale(0.95);
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .message-text {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: #5a2d2d;
+            margin-bottom: 20px;
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        .message-text:first-child {
+            font-size: 1.8rem;
+            color: #ff6b6b;
+            margin-bottom: 30px;
+        }
+
+        /* Línea de rosas que sigue el scroll */
+        .rose-line {
+            position: fixed;
+            bottom: 20px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            z-index: 100;
+            pointer-events: none;
+            transition: bottom 0.3s ease;
+        }
+
+        .rose {
+            font-size: 2.2rem;
+            animation: roseFloat 4s infinite ease-in-out;
+            filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.2));
+        }
+
+        .rose:nth-child(2) { animation-delay: 0.5s; }
+        .rose:nth-child(3) { animation-delay: 1s; }
+        .rose:nth-child(4) { animation-delay: 1.5s; }
+        .rose:nth-child(5) { animation-delay: 2s; }
+        .rose:nth-child(6) { animation-delay: 2.5s; }
+
+        @keyframes roseFloat {
+            0%, 100% { 
+                transform: translateY(0) rotate(0); 
+            }
+            50% { 
+                transform: translateY(-15px) rotate(5deg); 
+            }
+        }
+
+        /* Firma */
+        .signature {
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 2px solid rgba(255, 182, 193, 0.3);
+            text-align: center;
+        }
+
+        .signature p {
+            margin: 10px 0;
+            color: #5a2d2d;
+        }
+
+        .signature-name {
+            font-size: 1.8rem;
+            color: #ff6b6b;
+            font-weight: bold;
+            margin-top: 20px !important;
+        }
+
+        .signature-name .smiley {
+            font-size: 1.6rem;
+            margin-left: 10px;
+            animation: smileyBounce 2s infinite;
+        }
+
+        @keyframes smileyBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .signature-date {
+            color: #ff8e8e;
+            font-size: 0.95rem;
+            margin-top: 15px !important;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                overflow-y: auto;
+            }
+            
+            .container {
+                width: 95%;
+                padding: 15px;
+                margin: 10px auto;
+            }
+            
+            .love-letter {
+                padding: 25px 20px;
+                margin: 15px auto;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .initial-phrase {
+                font-size: 1.2rem;
+                padding: 20px 15px;
+                margin: 20px 0;
+            }
+            
+            .initial-phrase::before,
+            .initial-phrase::after {
+                font-size: 3rem;
+            }
+            
+            .recipient {
+                font-size: 1.5rem;
+                padding: 15px;
+            }
+            
+            .recipient .sparkle {
+                font-size: 1.8rem;
+            }
+            
+            .reveal-btn {
+                padding: 16px 30px;
+                font-size: 1.1rem;
+                width: 90%;
+                max-width: 300px;
+            }
+            
+            .hidden-message {
+                padding: 25px 20px;
+            }
+            
+            .message-text {
+                font-size: 1.1rem;
+            }
+            
+            .rose-line {
+                position: relative;
+                bottom: auto;
+                margin-top: 40px;
+                gap: 20px;
+            }
+            
+            .rose {
+                font-size: 1.8rem;
+            }
+            
+            .signature-name {
+                font-size: 1.6rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.7rem;
+            }
+            
+            .initial-phrase {
+                font-size: 1.1rem;
+            }
+            
+            .recipient {
+                font-size: 1.3rem;
+            }
+            
+            .reveal-btn {
+                font-size: 1rem;
+                padding: 14px 25px;
+            }
+            
+            .rose {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Quicksand:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Fondo animado -->
+    <div id="background-elements"></div>
+
+    <div class="container">
+        <div class="love-letter">
+            <h1>Pequeña Luz </h1>
+            
+            <div class="initial-phrase" id="initialPhrase">
+                A veces, las personas más brillantes son aquellas que iluminan sin intentarlo.
+            </div>
+
+            <div class="recipient">
+                <span class="sparkle">✨</span>Para: Mi Pequeña Luz<span class="sparkle">✨</span>
+                <span class="from">De: yo <span class="smiley">😊</span></span>
+            </div>
+
+            <button class="reveal-btn" id="revealBtn" onclick="revealMessage()">
+                Descubre un mensaje especial
+            </button>
+
+            <div class="hidden-message" id="hiddenMessage">
+                <div class="message-text">☀️ Buenos días</div>
+                <div class="message-text">
+                    Que hoy la vida te sorprenda con momentos bonitos,
+                </div>
+                <div class="message-text">
+                    sonrisas sinceras y razones para sentirte bien.
+                </div>
+                <div class="message-text">
+                    Ojalá este pequeño detalle te acompañe
+                </div>
+                <div class="message-text">
+                    y te recuerde que alguien pensó en ti desde temprano ✨
+                </div>
+            </div>
+
+            <div class="signature">
+                <p>Con todo mi aprecio,</p>
+                <p class="signature-name">
+                    
+                    <span class="smiley">😊</span>
+                </p>
+                <p class="signature-date" id="currentDate"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Línea de rosas que sigue el scroll -->
+    <div class="rose-line" id="roseLine">
+        <div class="rose">🌹</div>
+        <div class="rose">🌷</div>
+        <div class="rose">💐</div>
+        <div class="rose">🌸</div>
+        <div class="rose">🌺</div>
+        <div class="rose">🏵️</div>
+    </div>
+
+    <script>
+        // Estado para controlar efectos
+        let fireworksActive = false;
+        let petalInterval;
+
+        // Crear pétalos iniciales
+        function createInitialParticles() {
+            const container = document.getElementById('background-elements');
+            
+            // Crear pétalos de rosas
+            for (let i = 0; i < 25; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                
+                const size = Math.random() * 25 + 15;
+                petal.style.width = `${size}px`;
+                petal.style.height = `${size}px`;
+                
+                // Colores rosados
+                const colors = [
+                    'rgba(255, 154, 158, 0.8)',
+                    'rgba(250, 208, 196, 0.8)',
+                    'rgba(255, 182, 193, 0.8)',
+                    'rgba(255, 105, 180, 0.8)'
+                ];
+                petal.style.background = colors[Math.floor(Math.random() * colors.length)];
+                
+                petal.style.left = `${Math.random() * 100}%`;
+                petal.style.top = `${Math.random() * -100}px`;
+                
+                const duration = Math.random() * 20 + 10;
+                const delay = Math.random() * 5;
+                petal.style.animation = `petalFall ${duration}s linear ${delay}s infinite`;
+                
+                container.appendChild(petal);
+            }
+            
+            // Crear estrellas que salen
+            for (let i = 0; i < 20; i++) {
+                const star = document.createElement('div');
+                star.className = 'star-small';
+                
+                const size = Math.random() * 8 + 4;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                
+                // Posición inicial en la parte inferior
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.bottom = '0';
+                
+                const duration = Math.random() * 5 + 3;
+                star.style.animation = `starShoot ${duration}s linear infinite`;
+                
+                container.appendChild(star);
+            }
+        }
+
+        // Crear fuegos artificiales
+        function createFireworks() {
+            if (!fireworksActive) return;
+            
+            const container = document.getElementById('background-elements');
+            const colors = [
+                '#ff6b6b', '#ff8e8e', '#ffb6c1', 
+                '#ff69b4', '#ff1493', '#ff00ff'
+            ];
+            
+            for (let i = 0; i < 5; i++) {
+                const centerX = Math.random() * 80 + 10;
+                const centerY = Math.random() * 80 + 10;
+                
+                for (let j = 0; j < 20; j++) {
+                    const firework = document.createElement('div');
+                    firework.className = 'firework';
+                    
+                    const angle = Math.random() * Math.PI * 2;
+                    const distance = Math.random() * 100 + 50;
+                    const tx = Math.cos(angle) * distance;
+                    const ty = Math.sin(angle) * distance;
+                    
+                    firework.style.setProperty('--tx', `${tx}px`);
+                    firework.style.setProperty('--ty', `${ty}px`);
+                    
+                    firework.style.left = `${centerX}%`;
+                    firework.style.top = `${centerY}%`;
+                    firework.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    
+                    firework.style.animationDelay = `${Math.random() * 0.5}s`;
+                    
+                    container.appendChild(firework);
+                    setTimeout(() => firework.remove(), 1500);
+                }
+            }
+        }
+
+        // Revelar mensaje
+        function revealMessage() {
+            const hiddenMessage = document.getElementById('hiddenMessage');
+            const button = document.getElementById('revealBtn');
+            const initialPhrase = document.getElementById('initialPhrase');
+            
+            if (hiddenMessage.style.display === 'block') {
+                // Ocultar mensaje
+                hiddenMessage.style.display = 'none';
+                button.innerHTML = 'Descubre un mensaje especial';
+                initialPhrase.style.opacity = '1';
+                fireworksActive = false;
+            } else {
+                // Mostrar mensaje
+                hiddenMessage.style.display = 'block';
+                button.innerHTML = '✨ Mensaje Revelado ✨';
+                initialPhrase.style.opacity = '0.7';
+                
+                // Activar fuegos artificiales
+                fireworksActive = true;
+                createFireworks();
+                
+                // Continuar con fuegos artificiales cada 2 segundos
+                if (window.fireworkInterval) {
+                    clearInterval(window.fireworkInterval);
+                }
+                window.fireworkInterval = setInterval(createFireworks, 2000);
+                
+                // Scroll suave al mensaje
+                hiddenMessage.scrollIntoView({ 
+                    behavior: 'smooth', 
+                    block: 'center' 
+                });
+            }
+        }
+
+        // Controlar línea de rosas con el scroll
+        function updateRoseLinePosition() {
+            const roseLine = document.getElementById('roseLine');
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            const windowHeight = window.innerHeight;
+            const documentHeight = document.documentElement.scrollHeight;
+            
+            // Si estamos cerca del final, mover rosas hacia arriba
+            if (scrollTop + windowHeight > documentHeight - 100) {
+                roseLine.style.bottom = `${documentHeight - scrollTop - windowHeight + 20}px`;
+            } else {
+                roseLine.style.bottom = '20px';
+            }
+        }
+
+        // Actualizar fecha
+        function updateDate() {
+            const now = new Date();
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            };
+            
+            const dateString = now.toLocaleDateString('es-ES', options);
+            const timeString = now.toLocaleTimeString('es-ES', { 
+                hour: '2-digit', 
+                minute: '2-digit' 
+            });
+            
+            document.getElementById('currentDate').textContent = 
+                `Enviado el ${dateString} a las ${timeString}`;
+        }
+
+        // Personalizar
+        function personalize() {
+            // Frases inspiradoras aleatorias
+            const phrases = [
+                "Algunas personas tienen el don de iluminar el mundo con su sola presencia.",
+                "La luz más bonita es la que brilla sin necesidad de buscarla.",
+                "En un mundo lleno de ruido, algunas almas brillan con luz propia.",
+                "La verdadera luz es aquella que ilumina sin deslumbrar."
+            ];
+            
+            const randomPhrase = phrases[Math.floor(Math.random() * phrases.length)];
+            document.getElementById('initialPhrase').textContent = randomPhrase;
+        }
+
+        // Inicializar
+        window.onload = function() {
+            createInitialParticles();
+            updateDate();
+            personalize();
+            
+            // Configurar eventos de scroll
+            window.addEventListener('scroll', updateRoseLinePosition);
+            window.addEventListener('resize', updateRoseLinePosition);
+            
+            // Efecto de entrada
+            const letter = document.querySelector('.love-letter');
+            letter.style.opacity = '0';
+            letter.style.transform = 'translateY(30px) scale(0.95)';
+            
+            setTimeout(() => {
+                letter.style.transition = 'all 0.8s ease-out';
+                letter.style.opacity = '1';
+                letter.style.transform = 'translateY(0) scale(1)';
+            }, 300);
+        }
+
+        // Actualizar cada minuto
+        setInterval(updateDate, 60000);
+
+        // Limpiar intervalos al salir
+        window.addEventListener('beforeunload', function() {
+            if (window.fireworkInterval) {
+                clearInterval(window.fireworkInterval);
+            }
+            if (petalInterval) {
+                clearInterval(petalInterval);
+            }
+        });
+    </script>
+</body>
+</html>
